@@ -13,6 +13,6 @@ public class ModParticleProvider extends AbstractParticleProvider {
 
     @Override
     public void addParticles() {
-        this.add(ModParticleTypes.BUBBLE_PARTICLE_TYPE.value(), Identifier.withDefaultNamespace("bubble"), -1);
+        this.add(ModParticleTypes.BUBBLE.value(), Identifier.withDefaultNamespace("bubble"), -1);
     }
 }

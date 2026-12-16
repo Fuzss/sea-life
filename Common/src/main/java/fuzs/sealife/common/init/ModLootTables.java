@@ -187,17 +187,17 @@ public class ModLootTables {
 
     private static LootItemCondition.Builder inColdBiome(HolderGetter.Provider getterProvider) {
         return LocationCheck.checkLocation(LocationPredicate.Builder.location()
-                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_COLD_BIOME_TAG)));
+                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_COLD)));
     }
 
     private static LootItemCondition.Builder inHotBiome(HolderGetter.Provider getterProvider) {
         return LocationCheck.checkLocation(LocationPredicate.Builder.location()
-                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_HOT_BIOME_TAG)));
+                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_HOT)));
     }
 
     private static LootItemCondition.Builder inSnowyBiome(HolderGetter.Provider getterProvider) {
         return LocationCheck.checkLocation(LocationPredicate.Builder.location()
-                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_SNOWY_BIOME_TAG)));
+                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_SNOWY)));
     }
 
     private static LootItemCondition.Builder inRiverBiome(HolderGetter.Provider getterProvider) {
@@ -207,7 +207,7 @@ public class ModLootTables {
 
     private static LootItemCondition.Builder inSwampyBiome(HolderGetter.Provider getterProvider) {
         return LocationCheck.checkLocation(LocationPredicate.Builder.location()
-                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_WET_BIOME_TAG)));
+                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_WET)));
     }
 
     private static LootItemCondition.Builder inJungleBiome(HolderGetter.Provider getterProvider) {

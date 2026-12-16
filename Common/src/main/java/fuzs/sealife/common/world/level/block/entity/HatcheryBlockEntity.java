@@ -33,7 +33,7 @@ public class HatcheryBlockEntity extends BlockEntity implements TickingBlockEnti
     private int count;
 
     public HatcheryBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlockEntityTypes.HATCHERY_BLOCK_ENTITY_TYPE.value(), blockPos, blockState);
+        super(ModBlockEntityTypes.HATCHERY.value(), blockPos, blockState);
     }
 
     @Override

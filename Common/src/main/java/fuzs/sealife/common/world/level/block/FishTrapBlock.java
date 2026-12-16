@@ -134,7 +134,7 @@ public class FishTrapBlock extends BaseEntityBlock implements SimpleWaterloggedB
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof FishTrapBlockEntity blockEntity) {
             if (state.getValue(WATERLOGGED) && blockEntity.getItem(0).isEmpty()
-                    && itemStack.is(ModTags.Items.FISHING_BAIT_ITEM_TAG)) {
+                    && itemStack.is(ModTags.Items.FISHING_BAIT)) {
                 if (!level.isClientSide()) {
                     player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
                     blockEntity.setItem(0, itemStack.consumeAndReturn(1, player));
@@ -179,7 +179,7 @@ public class FishTrapBlock extends BaseEntityBlock implements SimpleWaterloggedB
 
     @Override
     public BlockEntityType<? extends FishTrapBlockEntity> getBlockEntityType() {
-        return ModBlockEntityTypes.FISH_TRAP_BLOCK_ENTITY_TYPE.value();
+        return ModBlockEntityTypes.FISH_TRAP.value();
     }
 
     @Override

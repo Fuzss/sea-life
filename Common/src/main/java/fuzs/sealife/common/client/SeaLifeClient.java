@@ -23,8 +23,8 @@ public class SeaLifeClient implements ClientModConstructor {
 
     @Override
     public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
-        context.registerBlockEntityRenderer(ModBlockEntityTypes.FISH_TRAP_BLOCK_ENTITY_TYPE, FishTrapRenderer::new);
-        context.registerBlockEntityRenderer(ModBlockEntityTypes.HATCHERY_BLOCK_ENTITY_TYPE, HatcheryRenderer::new);
+        context.registerBlockEntityRenderer(ModBlockEntityTypes.FISH_TRAP, FishTrapRenderer::new);
+        context.registerBlockEntityRenderer(ModBlockEntityTypes.HATCHERY, HatcheryRenderer::new);
         registerEntityRenderer(context, ModEntityTypes.ANCHOVY, ModModelLayers.ANCHOVY);
         registerEntityRenderer(context, ModEntityTypes.ANGELFISH, ModModelLayers.ANGELFISH);
         registerEntityRenderer(context, ModEntityTypes.ANGLERFISH, ModModelLayers.ANGLERFISH);
@@ -75,7 +75,7 @@ public class SeaLifeClient implements ClientModConstructor {
         registerEntityRenderer(context,
                 ModEntityTypes.WHITEMARGIN_STARGAZER,
                 ModModelLayers.WHITEMARGIN_STARGAZER);
-        context.registerParticleProvider(ModParticleTypes.BUBBLE_PARTICLE_TYPE,
+        context.registerParticleProvider(ModParticleTypes.BUBBLE,
                 CustomBubbleParticle.Provider::new);
     }
 

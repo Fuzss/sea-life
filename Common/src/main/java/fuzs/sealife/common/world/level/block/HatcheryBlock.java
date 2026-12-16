@@ -130,11 +130,11 @@ public class HatcheryBlock extends BaseEntityBlock implements SimpleWaterloggedB
 
     public static int getHatchingCycles(EntityType<?> entityType) {
         Holder<EntityType<?>> holder = entityType.builtInRegistryHolder();
-        if (holder.is(ModTags.EntityTypes.COMMON_FISHES_ENTITY_TYPE_TAG)) {
+        if (holder.is(ModTags.EntityTypes.COMMON_FISHES)) {
             return COMMON_CYCLES;
-        } else if (holder.is(ModTags.EntityTypes.UNCOMMON_FISHES_ENTITY_TYPE_TAG)) {
+        } else if (holder.is(ModTags.EntityTypes.UNCOMMON_FISHES)) {
             return UNCOMMON_CYCLES;
-        } else if (holder.is(ModTags.EntityTypes.RARE_FISHES_ENTITY_TYPE_TAG)) {
+        } else if (holder.is(ModTags.EntityTypes.RARE_FISHES)) {
             return RARE_CYCLES;
         } else {
             return UNCOMMON_CYCLES;
@@ -198,7 +198,7 @@ public class HatcheryBlock extends BaseEntityBlock implements SimpleWaterloggedB
 
     @Override
     public BlockEntityType<? extends HatcheryBlockEntity> getBlockEntityType() {
-        return ModBlockEntityTypes.HATCHERY_BLOCK_ENTITY_TYPE.value();
+        return ModBlockEntityTypes.HATCHERY.value();
     }
 
     @Override

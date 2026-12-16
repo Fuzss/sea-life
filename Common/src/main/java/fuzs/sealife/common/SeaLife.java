@@ -59,131 +59,131 @@ public class SeaLife implements ModConstructor {
     public void onRegisterBiomeTransformations(BiomeTransformationsContext context) {
         addFishSpawn(context,
                 ModEntityTypes.ANCHOVY,
-                ModTags.Biomes.SPAWNS_ANCHOVY_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_ANCHOVY,
                 () -> CONFIG.get(CommonConfig.class).anchovy);
         addFishSpawn(context,
                 ModEntityTypes.ANGELFISH,
-                ModTags.Biomes.SPAWNS_ANGELFISH_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_ANGELFISH,
                 () -> CONFIG.get(CommonConfig.class).angelfish);
         addFishSpawn(context,
                 ModEntityTypes.ANGLERFISH,
-                ModTags.Biomes.SPAWNS_ANGLERFISH_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_ANGLERFISH,
                 () -> CONFIG.get(CommonConfig.class).anglerfish);
         addFishSpawn(context,
                 ModEntityTypes.BASS,
-                ModTags.Biomes.SPAWNS_BASS_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_BASS,
                 () -> CONFIG.get(CommonConfig.class).bass);
         addFishSpawn(context,
                 ModEntityTypes.BLUE_TANG,
-                ModTags.Biomes.SPAWNS_BLUE_TANG_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_BLUE_TANG,
                 () -> CONFIG.get(CommonConfig.class).blueTang);
         addFishSpawn(context,
                 ModEntityTypes.BOWFIN,
-                ModTags.Biomes.SPAWNS_BOWFIN_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_BOWFIN,
                 () -> CONFIG.get(CommonConfig.class).bowfin);
         addFishSpawn(context,
                 ModEntityTypes.BUTTERFLYFISH,
-                ModTags.Biomes.SPAWNS_BUTTERFLYFISH_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_BUTTERFLYFISH,
                 () -> CONFIG.get(CommonConfig.class).butterflyfish);
         addFishSpawn(context,
                 ModEntityTypes.CARP,
-                ModTags.Biomes.SPAWNS_CARP_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_CARP,
                 () -> CONFIG.get(CommonConfig.class).carp);
         addFishSpawn(context,
                 ModEntityTypes.CATFISH,
-                ModTags.Biomes.SPAWNS_CATFISH_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_CATFISH,
                 () -> CONFIG.get(CommonConfig.class).catfish);
         addFishSpawn(context,
                 ModEntityTypes.CHUB,
-                ModTags.Biomes.SPAWNS_CHUB_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_CHUB,
                 () -> CONFIG.get(CommonConfig.class).chub);
         addFishSpawn(context,
                 ModEntityTypes.DAMSELFISH,
-                ModTags.Biomes.SPAWNS_DAMSELFISH_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_DAMSELFISH,
                 () -> CONFIG.get(CommonConfig.class).damselfish);
         addFishSpawn(context,
                 ModEntityTypes.ELECTRIC_RAY,
-                ModTags.Biomes.SPAWNS_ELECTRIC_RAY_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_ELECTRIC_RAY,
                 () -> CONFIG.get(CommonConfig.class).electricRay);
         addFishSpawn(context,
                 ModEntityTypes.GOLDFISH,
-                ModTags.Biomes.SPAWNS_GOLDFISH_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_GOLDFISH,
                 () -> CONFIG.get(CommonConfig.class).goldfish);
         addFishSpawn(context,
                 ModEntityTypes.KOI,
-                ModTags.Biomes.SPAWNS_KOI_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_KOI,
                 () -> CONFIG.get(CommonConfig.class).koi);
         addFishSpawn(context,
                 ModEntityTypes.LAMPREY,
-                ModTags.Biomes.SPAWNS_LAMPREY_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_LAMPREY,
                 () -> CONFIG.get(CommonConfig.class).lamprey);
         addFishSpawn(context,
                 ModEntityTypes.LUNGFISH,
-                ModTags.Biomes.SPAWNS_LUNGFISH_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_LUNGFISH,
                 () -> CONFIG.get(CommonConfig.class).lungfish);
         addFishSpawn(context,
                 ModEntityTypes.MANTA_RAY,
-                ModTags.Biomes.SPAWNS_MANTA_RAY_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_MANTA_RAY,
                 () -> CONFIG.get(CommonConfig.class).mantaRay);
         addFishSpawn(context,
                 ModEntityTypes.MINNOW,
-                ModTags.Biomes.SPAWNS_MINNOW_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_MINNOW,
                 () -> CONFIG.get(CommonConfig.class).minnow);
         addFishSpawn(context,
                 ModEntityTypes.NEON_TETRA,
-                ModTags.Biomes.SPAWNS_NEON_TETRA_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_NEON_TETRA,
                 () -> CONFIG.get(CommonConfig.class).neonTetra);
         addFishSpawn(context,
                 ModEntityTypes.NORTHERN_PIKE,
-                ModTags.Biomes.SPAWNS_NORTHERN_PIKE_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_NORTHERN_PIKE,
                 () -> CONFIG.get(CommonConfig.class).northernPike);
         addFishSpawn(context,
                 ModEntityTypes.PERCH,
-                ModTags.Biomes.SPAWNS_PERCH_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_PERCH,
                 () -> CONFIG.get(CommonConfig.class).perch);
         addFishSpawn(context,
                 ModEntityTypes.PICKEREL,
-                ModTags.Biomes.SPAWNS_PICKEREL_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_PICKEREL,
                 () -> CONFIG.get(CommonConfig.class).pickerel);
         addFishSpawn(context,
                 ModEntityTypes.PIRANHA,
-                ModTags.Biomes.SPAWNS_PIRANHA_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_PIRANHA,
                 () -> CONFIG.get(CommonConfig.class).piranha);
         addFishSpawn(context,
                 ModEntityTypes.PUPFISH,
-                ModTags.Biomes.SPAWNS_PUPFISH_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_PUPFISH,
                 () -> CONFIG.get(CommonConfig.class).pupfish);
         addFishSpawn(context,
                 ModEntityTypes.SARDINE,
-                ModTags.Biomes.SPAWNS_SARDINE_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_SARDINE,
                 () -> CONFIG.get(CommonConfig.class).sardine);
         addFishSpawn(context,
                 ModEntityTypes.SIAMESE_FIGHTING_FISH,
-                ModTags.Biomes.SPAWNS_SIAMESE_FIGHTING_FISH_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_SIAMESE_FIGHTING_FISH,
                 () -> CONFIG.get(CommonConfig.class).siameseFightingFish);
         addFishSpawn(context,
                 ModEntityTypes.WHITEMARGIN_STARGAZER,
-                ModTags.Biomes.SPAWNS_WHITEMARGIN_STARGAZER_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_WHITEMARGIN_STARGAZER,
                 () -> CONFIG.get(CommonConfig.class).whitemarginStargazer);
         addFishSpawn(context,
                 ModEntityTypes.STINGRAY,
-                ModTags.Biomes.SPAWNS_STINGRAY_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_STINGRAY,
                 () -> CONFIG.get(CommonConfig.class).stingray);
         addFishSpawn(context,
                 ModEntityTypes.SILVER_STRIPE_BLAASOP,
-                ModTags.Biomes.SPAWNS_SILVER_STRIPE_BLAASOP_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_SILVER_STRIPE_BLAASOP,
                 () -> CONFIG.get(CommonConfig.class).silverStripeBlaasop);
         addFishSpawn(context,
                 ModEntityTypes.TROUT,
-                ModTags.Biomes.SPAWNS_TROUT_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_TROUT,
                 () -> CONFIG.get(CommonConfig.class).trout);
         addFishSpawn(context,
                 ModEntityTypes.TUNA,
-                ModTags.Biomes.SPAWNS_TUNA_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_TUNA,
                 () -> CONFIG.get(CommonConfig.class).tuna);
         addFishSpawn(context,
                 ModEntityTypes.WALLEYE,
-                ModTags.Biomes.SPAWNS_WALLEYE_BIOME_TAG,
+                ModTags.Biomes.SPAWNS_WALLEYE,
                 () -> CONFIG.get(CommonConfig.class).walleye);
     }
 

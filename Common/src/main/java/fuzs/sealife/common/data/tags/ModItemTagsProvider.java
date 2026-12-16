@@ -18,7 +18,7 @@ public class ModItemTagsProvider extends AbstractTagsProvider<Item> {
 
     @Override
     public void addTags(HolderLookup.Provider registries) {
-        this.tag(ModTags.Items.FISHES_ITEM_TAG)
+        this.tag(ModTags.Items.FISHES)
                 .add(ModItems.ANCHOVY,
                         ModItems.ANGELFISH,
                         ModItems.ANGLERFISH,
@@ -51,17 +51,17 @@ public class ModItemTagsProvider extends AbstractTagsProvider<Item> {
                         ModItems.TROUT,
                         ModItems.TUNA,
                         ModItems.WALLEYE);
-        this.tag(ItemTags.FISHES).addTag(ModTags.Items.FISHES_ITEM_TAG);
+        this.tag(ItemTags.FISHES).addTag(ModTags.Items.FISHES);
         this.tag(ItemTags.WOLF_FOOD)
                 .add(ModItems.FISH_FINGERS, ModItems.SASHIMI, ModItems.FISH_STEW)
-                .addTag(ModTags.Items.FISHES_ITEM_TAG);
-        this.tag(ItemTags.OCELOT_FOOD).addTag(ModTags.Items.FISHES_ITEM_TAG);
-        this.tag(ItemTags.CAT_FOOD).addTag(ModTags.Items.FISHES_ITEM_TAG);
-        this.tag(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG).addTag(ModTags.Items.FISHES_ITEM_TAG);
+                .addTag(ModTags.Items.FISHES);
+        this.tag(ItemTags.OCELOT_FOOD).addTag(ModTags.Items.FISHES);
+        this.tag(ItemTags.CAT_FOOD).addTag(ModTags.Items.FISHES);
+        this.tag(ModTags.Items.RAW_FISH_FOODS).addTag(ModTags.Items.FISHES);
         this.tag(ItemTags.PIGLIN_LOVED).add(ModItems.GOLDFISH);
-        this.tag(ModTags.Items.FISHING_BAIT_ITEM_TAG)
+        this.tag(ModTags.Items.FISHING_BAIT)
                 .add(ItemIds.ROTTEN_FLESH)
-                .addOptionalTag(ModTags.Items.RAW_MEAT_FOODS_ITEM_TAG);
+                .addOptionalTag(ModTags.Items.RAW_MEAT_FOODS);
         this.tag("c:foods/soup").add(ModItems.FISH_FINGERS, ModItems.SASHIMI, ModItems.FISH_STEW);
     }
 }

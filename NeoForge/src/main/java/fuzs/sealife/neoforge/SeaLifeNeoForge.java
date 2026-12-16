@@ -30,7 +30,7 @@ public class SeaLifeNeoForge {
                 .addLootProvider(ModBlockLootProvider::new, LootContextParamSets.BLOCK)
                 .addLootProvider(ModEntityLootProvider::new, LootContextParamSets.ENTITY)
                 .addLootProvider(ModFishingLootProvider::new, LootContextParamSets.FISHING)
-                .addLootProvider(ModTreasureItemLootProvider::new, ModContextKeySets.TREASURE_ITEM_LOOT_CONTEXT_PARAM_SET)
+                .addLootProvider(ModTreasureItemLootProvider::new, ModContextKeySets.TREASURE_ITEM)
                 .addRecipeProvider(ModRecipeProvider::new);
     }
 }

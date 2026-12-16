@@ -43,7 +43,7 @@ public class FishTrapBlockEntity extends BlockEntity implements ListBackedContai
     private ItemStack displayItem = ItemStack.EMPTY;
 
     public FishTrapBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlockEntityTypes.FISH_TRAP_BLOCK_ENTITY_TYPE.value(), blockPos, blockState);
+        super(ModBlockEntityTypes.FISH_TRAP.value(), blockPos, blockState);
     }
 
     @Override
@@ -54,14 +54,14 @@ public class FishTrapBlockEntity extends BlockEntity implements ListBackedContai
         if (level.getGameTime() % 100L == 0L) {
             Optional<Holder<Item>> optional = level.registryAccess()
                     .lookupOrThrow(Registries.ITEM)
-                    .getRandomElementOf(ModTags.Items.FISHING_BAIT_ITEM_TAG, randomSource);
+                    .getRandomElementOf(ModTags.Items.FISHING_BAIT, randomSource);
             this.displayItem = optional.map(ItemStack::new).orElse(ItemStack.EMPTY);
         }
 
         if (randomSource.nextFloat() <= 0.5F) {
             Vec3 vec3 = randomPosInsideCage(blockPos, randomSource);
             if (blockState.getValue(FishTrapBlock.ENABLED) && this.isBaited()) {
-                level.addParticle(ModParticleTypes.BUBBLE_PARTICLE_TYPE.value(),
+                level.addParticle(ModParticleTypes.BUBBLE.value(),
                         vec3.x(),
                         vec3.y(),
                         vec3.z(),
@@ -84,7 +84,7 @@ public class FishTrapBlockEntity extends BlockEntity implements ListBackedContai
     }
 
     public boolean isBaited() {
-        return this.getItem(0).is(ModTags.Items.FISHING_BAIT_ITEM_TAG);
+        return this.getItem(0).is(ModTags.Items.FISHING_BAIT);
     }
 
     public ItemStack getDisplayItem() {

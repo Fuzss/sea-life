@@ -22,30 +22,30 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
     public void buildRecipes() {
         //Food
         ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.FOOD, ModItems.FISH_FINGERS.value())
-                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
+                .requires(ModTags.Items.RAW_FISH_FOODS)
                 .requires(Items.BREAD)
-                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
+                .requires(ModTags.Items.RAW_FISH_FOODS)
                 .requires(Items.BREAD)
                 .requires(Items.BOWL)
-                .unlockedBy(getHasName(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG),
-                        this.has(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG))
+                .unlockedBy(getHasName(ModTags.Items.RAW_FISH_FOODS),
+                        this.has(ModTags.Items.RAW_FISH_FOODS))
                 .save(this.output);
         ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.FOOD, ModItems.SASHIMI.value())
-                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
-                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
-                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
+                .requires(ModTags.Items.RAW_FISH_FOODS)
+                .requires(ModTags.Items.RAW_FISH_FOODS)
+                .requires(ModTags.Items.RAW_FISH_FOODS)
                 .requires(Items.BOWL)
-                .unlockedBy(getHasName(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG),
-                        this.has(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG))
+                .unlockedBy(getHasName(ModTags.Items.RAW_FISH_FOODS),
+                        this.has(ModTags.Items.RAW_FISH_FOODS))
                 .save(this.output);
         ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.FOOD, ModItems.FISH_STEW.value())
-                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
+                .requires(ModTags.Items.RAW_FISH_FOODS)
                 .requires(Items.CARROT)
                 .requires(Items.BAKED_POTATO)
                 .requires(Items.BEETROOT)
                 .requires(Items.BOWL)
-                .unlockedBy(getHasName(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG),
-                        this.has(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG))
+                .unlockedBy(getHasName(ModTags.Items.RAW_FISH_FOODS),
+                        this.has(ModTags.Items.RAW_FISH_FOODS))
                 .save(this.output);
         //Machines
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, ModItems.FISH_TRAP.value())
