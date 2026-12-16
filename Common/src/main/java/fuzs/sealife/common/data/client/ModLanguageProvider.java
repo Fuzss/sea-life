@@ -13,7 +13,7 @@ public class ModLanguageProvider extends AbstractLanguageProvider {
 
     @Override
     public void addTranslations() {
-        this.addCreativeModeTab(ModRegistry.CREATIVE_MODE_TAB, SeaLife.MOD_NAME);
+        this.addCreativeModeTab(ModCreativeModeTabs.CREATIVE_MODE_TAB, SeaLife.MOD_NAME);
         this.addBlock(ModBlocks.FISH_TRAP, "Fish Trap");
         this.addBlock(ModBlocks.HATCHERY, "Hatchery");
         this.addItem(ModItems.FISH_BONES, "Fish Bones");

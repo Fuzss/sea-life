@@ -1,88 +1,85 @@
 package fuzs.sealife.common.client;
 
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.BlockEntityRenderersContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.EntityRenderersContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.ParticleProvidersContext;
 import fuzs.sealife.common.client.model.*;
 import fuzs.sealife.common.client.model.geom.ModModelLayers;
 import fuzs.sealife.common.client.particle.CustomBubbleParticle;
 import fuzs.sealife.common.client.renderer.blockentity.FishTrapRenderer;
 import fuzs.sealife.common.client.renderer.blockentity.HatcheryRenderer;
 import fuzs.sealife.common.client.renderer.entity.FishRenderer;
-import fuzs.sealife.common.init.ModBlocks;
+import fuzs.sealife.common.init.ModBlockEntityTypes;
 import fuzs.sealife.common.init.ModEntityTypes;
-import fuzs.sealife.common.init.ModRegistry;
+import fuzs.sealife.common.init.ModParticleTypes;
 import net.minecraft.client.model.animal.fish.SalmonModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.fish.AbstractFish;
 
 public class SeaLifeClient implements ClientModConstructor {
 
     @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModBlocks.FISH_TRAP_BLOCK_ENTITY_TYPE.value(), FishTrapRenderer::new);
-        context.registerBlockEntityRenderer(ModBlocks.HATCHERY_BLOCK_ENTITY_TYPE.value(), HatcheryRenderer::new);
-    }
-
-    @Override
-    public void onRegisterEntityRenderers(EntityRenderersContext context) {
-        registerEntityRenderer(context, ModEntityTypes.ANCHOVY.value(), ModModelLayers.ANCHOVY);
-        registerEntityRenderer(context, ModEntityTypes.ANGELFISH.value(), ModModelLayers.ANGELFISH);
-        registerEntityRenderer(context, ModEntityTypes.ANGLERFISH.value(), ModModelLayers.ANGLERFISH);
-        registerEntityRenderer(context, ModEntityTypes.BASS.value(), ModModelLayers.BASS);
-        registerEntityRenderer(context, ModEntityTypes.BLUE_TANG.value(), ModModelLayers.BLUE_TANG);
-        registerEntityRenderer(context, ModEntityTypes.BOWFIN.value(), ModModelLayers.BOWFIN);
-        registerEntityRenderer(context, ModEntityTypes.BUTTERFLYFISH.value(), ModModelLayers.BUTTERFLYFISH);
-        registerEntityRenderer(context, ModEntityTypes.CARP.value(), ModModelLayers.CARP);
-        registerEntityRenderer(context, ModEntityTypes.CATFISH.value(), ModModelLayers.CATFISH);
-        registerEntityRenderer(context, ModEntityTypes.CHUB.value(), ModModelLayers.CHUB);
-        registerEntityRenderer(context, ModEntityTypes.DAMSELFISH.value(), ModModelLayers.DAMSELFISH);
-        context.registerEntityRenderer(ModEntityTypes.ELECTRIC_RAY.value(),
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerBlockEntityRenderer(ModBlockEntityTypes.FISH_TRAP_BLOCK_ENTITY_TYPE, FishTrapRenderer::new);
+        context.registerBlockEntityRenderer(ModBlockEntityTypes.HATCHERY_BLOCK_ENTITY_TYPE, HatcheryRenderer::new);
+        registerEntityRenderer(context, ModEntityTypes.ANCHOVY, ModModelLayers.ANCHOVY);
+        registerEntityRenderer(context, ModEntityTypes.ANGELFISH, ModModelLayers.ANGELFISH);
+        registerEntityRenderer(context, ModEntityTypes.ANGLERFISH, ModModelLayers.ANGLERFISH);
+        registerEntityRenderer(context, ModEntityTypes.BASS, ModModelLayers.BASS);
+        registerEntityRenderer(context, ModEntityTypes.BLUE_TANG, ModModelLayers.BLUE_TANG);
+        registerEntityRenderer(context, ModEntityTypes.BOWFIN, ModModelLayers.BOWFIN);
+        registerEntityRenderer(context, ModEntityTypes.BUTTERFLYFISH, ModModelLayers.BUTTERFLYFISH);
+        registerEntityRenderer(context, ModEntityTypes.CARP, ModModelLayers.CARP);
+        registerEntityRenderer(context, ModEntityTypes.CATFISH, ModModelLayers.CATFISH);
+        registerEntityRenderer(context, ModEntityTypes.CHUB, ModModelLayers.CHUB);
+        registerEntityRenderer(context, ModEntityTypes.DAMSELFISH, ModModelLayers.DAMSELFISH);
+        context.registerEntityRenderer(ModEntityTypes.ELECTRIC_RAY,
                 (EntityRendererProvider.Context contextX) -> new FishRenderer(contextX,
                         ModModelLayers.ELECTRIC_RAY,
                         FishModel::new,
                         false));
-        registerEntityRenderer(context, ModEntityTypes.GOLDFISH.value(), ModModelLayers.GOLDFISH);
-        registerEntityRenderer(context, ModEntityTypes.KOI.value(), ModModelLayers.KOI);
-        registerEntityRenderer(context, ModEntityTypes.LAMPREY.value(), ModModelLayers.LAMPREY);
-        registerEntityRenderer(context, ModEntityTypes.LUNGFISH.value(), ModModelLayers.LUNGFISH);
-        context.registerEntityRenderer(ModEntityTypes.MANTA_RAY.value(),
+        registerEntityRenderer(context, ModEntityTypes.GOLDFISH, ModModelLayers.GOLDFISH);
+        registerEntityRenderer(context, ModEntityTypes.KOI, ModModelLayers.KOI);
+        registerEntityRenderer(context, ModEntityTypes.LAMPREY, ModModelLayers.LAMPREY);
+        registerEntityRenderer(context, ModEntityTypes.LUNGFISH, ModModelLayers.LUNGFISH);
+        context.registerEntityRenderer(ModEntityTypes.MANTA_RAY,
                 (EntityRendererProvider.Context contextX) -> new FishRenderer(contextX,
                         ModModelLayers.MANTA_RAY,
                         FishModel::new,
                         false));
-        registerEntityRenderer(context, ModEntityTypes.MINNOW.value(), ModModelLayers.MINNOW);
-        registerEntityRenderer(context, ModEntityTypes.NEON_TETRA.value(), ModModelLayers.NEON_TETRA);
-        registerEntityRenderer(context, ModEntityTypes.NORTHERN_PIKE.value(), ModModelLayers.NORTHERN_PIKE);
-        registerEntityRenderer(context, ModEntityTypes.PERCH.value(), ModModelLayers.PERCH);
-        registerEntityRenderer(context, ModEntityTypes.PICKEREL.value(), ModModelLayers.PICKEREL);
-        registerEntityRenderer(context, ModEntityTypes.PIRANHA.value(), ModModelLayers.PIRANHA);
-        registerEntityRenderer(context, ModEntityTypes.PUPFISH.value(), ModModelLayers.PUPFISH);
-        registerEntityRenderer(context, ModEntityTypes.SARDINE.value(), ModModelLayers.SARDINE);
+        registerEntityRenderer(context, ModEntityTypes.MINNOW, ModModelLayers.MINNOW);
+        registerEntityRenderer(context, ModEntityTypes.NEON_TETRA, ModModelLayers.NEON_TETRA);
+        registerEntityRenderer(context, ModEntityTypes.NORTHERN_PIKE, ModModelLayers.NORTHERN_PIKE);
+        registerEntityRenderer(context, ModEntityTypes.PERCH, ModModelLayers.PERCH);
+        registerEntityRenderer(context, ModEntityTypes.PICKEREL, ModModelLayers.PICKEREL);
+        registerEntityRenderer(context, ModEntityTypes.PIRANHA, ModModelLayers.PIRANHA);
+        registerEntityRenderer(context, ModEntityTypes.PUPFISH, ModModelLayers.PUPFISH);
+        registerEntityRenderer(context, ModEntityTypes.SARDINE, ModModelLayers.SARDINE);
         registerEntityRenderer(context,
-                ModEntityTypes.SIAMESE_FIGHTING_FISH.value(),
+                ModEntityTypes.SIAMESE_FIGHTING_FISH,
                 ModModelLayers.SIAMESE_FIGHTING_FISH);
         registerEntityRenderer(context,
-                ModEntityTypes.SILVER_STRIPE_BLAASOP.value(),
+                ModEntityTypes.SILVER_STRIPE_BLAASOP,
                 ModModelLayers.SILVER_STRIPE_BLAASOP);
-        context.registerEntityRenderer(ModEntityTypes.STINGRAY.value(),
+        context.registerEntityRenderer(ModEntityTypes.STINGRAY,
                 (EntityRendererProvider.Context contextX) -> new FishRenderer(contextX,
                         ModModelLayers.STINGRAY,
                         FishModel::new,
                         false));
-        registerEntityRenderer(context, ModEntityTypes.TROUT.value(), ModModelLayers.TROUT);
-        registerEntityRenderer(context, ModEntityTypes.TUNA.value(), ModModelLayers.TUNA);
-        registerEntityRenderer(context, ModEntityTypes.WALLEYE.value(), ModModelLayers.WALLEYE);
+        registerEntityRenderer(context, ModEntityTypes.TROUT, ModModelLayers.TROUT);
+        registerEntityRenderer(context, ModEntityTypes.TUNA, ModModelLayers.TUNA);
+        registerEntityRenderer(context, ModEntityTypes.WALLEYE, ModModelLayers.WALLEYE);
         registerEntityRenderer(context,
-                ModEntityTypes.WHITEMARGIN_STARGAZER.value(),
+                ModEntityTypes.WHITEMARGIN_STARGAZER,
                 ModModelLayers.WHITEMARGIN_STARGAZER);
+        context.registerParticleProvider(ModParticleTypes.BUBBLE_PARTICLE_TYPE,
+                CustomBubbleParticle.Provider::new);
     }
 
-    private static <T extends AbstractFish> void registerEntityRenderer(EntityRenderersContext context, EntityType<? extends T> entityType, ModelLayerLocation modelLayerLocation) {
+    private static <T extends AbstractFish> void registerEntityRenderer(BuiltInClientContentContext context, Holder<? extends EntityType<? extends T>> entityType, ModelLayerLocation modelLayerLocation) {
         context.registerEntityRenderer(entityType,
                 (EntityRendererProvider.Context contextX) -> new FishRenderer(contextX,
                         modelLayerLocation,
@@ -124,10 +121,5 @@ public class SeaLifeClient implements ClientModConstructor {
         context.registerLayerDefinition(ModModelLayers.TUNA, FatFishModel::createBodyLayer);
         context.registerLayerDefinition(ModModelLayers.WALLEYE, SalmonModel::createBodyLayer);
         context.registerLayerDefinition(ModModelLayers.WHITEMARGIN_STARGAZER, StargazerModel::createBodyLayer);
-    }
-
-    @Override
-    public void onRegisterParticleProviders(ParticleProvidersContext context) {
-        context.registerParticleProvider(ModRegistry.BUBBLE_PARTICLE_TYPE.value(), CustomBubbleParticle.Provider::new);
     }
 }

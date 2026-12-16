@@ -1,8 +1,8 @@
 package fuzs.sealife.common.world.level.block;
 
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingEntityBlock;
-import fuzs.sealife.common.init.ModBlocks;
-import fuzs.sealife.common.init.ModRegistry;
+import fuzs.sealife.common.init.ModBlockEntityTypes;
+import fuzs.sealife.common.init.ModTags;
 import fuzs.sealife.common.world.level.block.entity.HatcheryBlockEntity;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -93,7 +93,7 @@ public class HatcheryBlock extends BaseEntityBlock implements SimpleWaterloggedB
 
     @Override
     protected FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -130,11 +130,11 @@ public class HatcheryBlock extends BaseEntityBlock implements SimpleWaterloggedB
 
     public static int getHatchingCycles(EntityType<?> entityType) {
         Holder<EntityType<?>> holder = entityType.builtInRegistryHolder();
-        if (holder.is(ModRegistry.COMMON_FISHES_ENTITY_TYPE_TAG)) {
+        if (holder.is(ModTags.EntityTypes.COMMON_FISHES_ENTITY_TYPE_TAG)) {
             return COMMON_CYCLES;
-        } else if (holder.is(ModRegistry.UNCOMMON_FISHES_ENTITY_TYPE_TAG)) {
+        } else if (holder.is(ModTags.EntityTypes.UNCOMMON_FISHES_ENTITY_TYPE_TAG)) {
             return UNCOMMON_CYCLES;
-        } else if (holder.is(ModRegistry.RARE_FISHES_ENTITY_TYPE_TAG)) {
+        } else if (holder.is(ModTags.EntityTypes.RARE_FISHES_ENTITY_TYPE_TAG)) {
             return RARE_CYCLES;
         } else {
             return UNCOMMON_CYCLES;
@@ -169,7 +169,7 @@ public class HatcheryBlock extends BaseEntityBlock implements SimpleWaterloggedB
                     if (level instanceof ServerLevel serverLevel) {
                         // similar to SimpleWaterloggedBlock::placeLiquid
                         if (!blockState.getValue(WATERLOGGED)) {
-                            FluidState fluidState = Fluids.WATER.getSource(false);
+                            FluidState fluidState = Fluids.WATER.getSource();
                             serverLevel.setBlock(blockPos,
                                     blockState.setValue(BlockStateProperties.WATERLOGGED, true),
                                     Block.UPDATE_ALL);
@@ -198,7 +198,7 @@ public class HatcheryBlock extends BaseEntityBlock implements SimpleWaterloggedB
 
     @Override
     public BlockEntityType<? extends HatcheryBlockEntity> getBlockEntityType() {
-        return ModBlocks.HATCHERY_BLOCK_ENTITY_TYPE.value();
+        return ModBlockEntityTypes.HATCHERY_BLOCK_ENTITY_TYPE.value();
     }
 
     @Override

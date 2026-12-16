@@ -3,7 +3,7 @@ package fuzs.sealife.common.data.tags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
 import fuzs.sealife.common.init.ModEntityTypes;
-import fuzs.sealife.common.init.ModRegistry;
+import fuzs.sealife.common.init.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.EntityTypeTags;
@@ -18,15 +18,15 @@ public class ModEntityTypeTagsProvider extends AbstractTagsProvider<EntityType<?
 
     @Override
     public void addTags(HolderLookup.Provider registries) {
-        this.tag(EntityTypeTags.AXOLOTL_HUNT_TARGETS).addTag(ModRegistry.FISHES_ENTITY_TYPE_TAG);
-        this.tag(EntityTypeTags.CAN_BREATHE_UNDER_WATER).addTag(ModRegistry.FISHES_ENTITY_TYPE_TAG);
-        this.tag(EntityTypeTags.AQUATIC).addTag(ModRegistry.FISHES_ENTITY_TYPE_TAG);
-        this.tag(EntityTypeTags.NOT_SCARY_FOR_PUFFERFISH).addTag(ModRegistry.FISHES_ENTITY_TYPE_TAG);
-        this.tag(ModRegistry.FISHES_ENTITY_TYPE_TAG)
-                .addTag(ModRegistry.COMMON_FISHES_ENTITY_TYPE_TAG,
-                        ModRegistry.UNCOMMON_FISHES_ENTITY_TYPE_TAG,
-                        ModRegistry.RARE_FISHES_ENTITY_TYPE_TAG);
-        this.tag(ModRegistry.COMMON_FISHES_ENTITY_TYPE_TAG)
+        this.tag(EntityTypeTags.AXOLOTL_HUNT_TARGETS).addTag(ModTags.EntityTypes.FISHES_ENTITY_TYPE_TAG);
+        this.tag(EntityTypeTags.CAN_BREATHE_UNDER_WATER).addTag(ModTags.EntityTypes.FISHES_ENTITY_TYPE_TAG);
+        this.tag(EntityTypeTags.AQUATIC).addTag(ModTags.EntityTypes.FISHES_ENTITY_TYPE_TAG);
+        this.tag(EntityTypeTags.NOT_SCARY_FOR_PUFFERFISH).addTag(ModTags.EntityTypes.FISHES_ENTITY_TYPE_TAG);
+        this.tag(ModTags.EntityTypes.FISHES_ENTITY_TYPE_TAG)
+                .addTag(ModTags.EntityTypes.COMMON_FISHES_ENTITY_TYPE_TAG,
+                        ModTags.EntityTypes.UNCOMMON_FISHES_ENTITY_TYPE_TAG,
+                        ModTags.EntityTypes.RARE_FISHES_ENTITY_TYPE_TAG);
+        this.tag(ModTags.EntityTypes.COMMON_FISHES_ENTITY_TYPE_TAG)
                 .add(EntityTypeIds.COD, EntityTypeIds.SALMON)
                 .add(ModEntityTypes.ANCHOVY,
                         ModEntityTypes.BASS,
@@ -44,7 +44,7 @@ public class ModEntityTypeTagsProvider extends AbstractTagsProvider<EntityType<?
                         "aquaculture:brown_shrooma",
                         "aquaculture:red_shrooma",
                         "aquaculture:perch");
-        this.tag(ModRegistry.UNCOMMON_FISHES_ENTITY_TYPE_TAG)
+        this.tag(ModTags.EntityTypes.UNCOMMON_FISHES_ENTITY_TYPE_TAG)
                 .add(EntityTypeIds.PUFFERFISH, EntityTypeIds.TROPICAL_FISH)
                 .add(ModEntityTypes.ANGELFISH,
                         ModEntityTypes.BLUE_TANG,
@@ -69,7 +69,7 @@ public class ModEntityTypeTagsProvider extends AbstractTagsProvider<EntityType<?
                         "aquaculture:catfish",
                         "aquaculture:minnow",
                         "aquaculture:jellyfish");
-        this.tag(ModRegistry.RARE_FISHES_ENTITY_TYPE_TAG)
+        this.tag(ModTags.EntityTypes.RARE_FISHES_ENTITY_TYPE_TAG)
                 .add(ModEntityTypes.ANGLERFISH,
                         ModEntityTypes.ELECTRIC_RAY,
                         ModEntityTypes.LUNGFISH,

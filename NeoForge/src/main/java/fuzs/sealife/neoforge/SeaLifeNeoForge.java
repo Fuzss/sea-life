@@ -9,8 +9,8 @@ import fuzs.sealife.common.data.loot.ModEntityLootProvider;
 import fuzs.sealife.common.data.loot.ModFishingLootProvider;
 import fuzs.sealife.common.data.loot.ModTreasureItemLootProvider;
 import fuzs.sealife.common.data.tags.*;
+import fuzs.sealife.common.init.ModContextKeySets;
 import fuzs.sealife.common.init.ModPaintingVariants;
-import fuzs.sealife.common.init.ModRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.fml.common.Mod;
@@ -30,7 +30,7 @@ public class SeaLifeNeoForge {
                 .addLootProvider(ModBlockLootProvider::new, LootContextParamSets.BLOCK)
                 .addLootProvider(ModEntityLootProvider::new, LootContextParamSets.ENTITY)
                 .addLootProvider(ModFishingLootProvider::new, LootContextParamSets.FISHING)
-                .addLootProvider(ModTreasureItemLootProvider::new, ModRegistry.TREASURE_ITEM_LOOT_CONTEXT_PARAM_SET)
+                .addLootProvider(ModTreasureItemLootProvider::new, ModContextKeySets.TREASURE_ITEM_LOOT_CONTEXT_PARAM_SET)
                 .addRecipeProvider(ModRecipeProvider::new);
     }
 }

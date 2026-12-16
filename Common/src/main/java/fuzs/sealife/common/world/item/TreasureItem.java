@@ -1,7 +1,7 @@
 package fuzs.sealife.common.world.item;
 
 import fuzs.puzzleslib.common.api.item.v2.GiveItemHelper;
-import fuzs.sealife.common.init.ModRegistry;
+import fuzs.sealife.common.init.ModContextKeySets;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,7 +38,7 @@ public class TreasureItem extends Item {
                             player.position())
                     .withParameter(LootContextParams.TOOL, originalItemInHand)
                     .withOptionalParameter(LootContextParams.THIS_ENTITY, player)
-                    .create(ModRegistry.TREASURE_ITEM_LOOT_CONTEXT_PARAM_SET.value()));
+                    .create(ModContextKeySets.TREASURE_ITEM_LOOT_CONTEXT_PARAM_SET.value()));
             for (ItemStack itemStack : items) {
                 GiveItemHelper.giveItem(itemStack, (ServerPlayer) player);
             }

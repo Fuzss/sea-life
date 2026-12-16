@@ -3,9 +3,9 @@ package fuzs.sealife.common.world.level.block;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingEntityBlock;
 import fuzs.sealife.common.SeaLife;
 import fuzs.sealife.common.config.ServerConfig;
-import fuzs.sealife.common.init.ModBlocks;
+import fuzs.sealife.common.init.ModBlockEntityTypes;
 import fuzs.sealife.common.init.ModLootTables;
-import fuzs.sealife.common.init.ModRegistry;
+import fuzs.sealife.common.init.ModTags;
 import fuzs.sealife.common.world.level.block.entity.FishTrapBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -98,7 +98,7 @@ public class FishTrapBlock extends BaseEntityBlock implements SimpleWaterloggedB
 
     @Override
     protected FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -134,7 +134,7 @@ public class FishTrapBlock extends BaseEntityBlock implements SimpleWaterloggedB
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof FishTrapBlockEntity blockEntity) {
             if (state.getValue(WATERLOGGED) && blockEntity.getItem(0).isEmpty()
-                    && itemStack.is(ModRegistry.FISHING_BAIT_ITEM_TAG)) {
+                    && itemStack.is(ModTags.Items.FISHING_BAIT_ITEM_TAG)) {
                 if (!level.isClientSide()) {
                     player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
                     blockEntity.setItem(0, itemStack.consumeAndReturn(1, player));
@@ -179,7 +179,7 @@ public class FishTrapBlock extends BaseEntityBlock implements SimpleWaterloggedB
 
     @Override
     public BlockEntityType<? extends FishTrapBlockEntity> getBlockEntityType() {
-        return ModBlocks.FISH_TRAP_BLOCK_ENTITY_TYPE.value();
+        return ModBlockEntityTypes.FISH_TRAP_BLOCK_ENTITY_TYPE.value();
     }
 
     @Override

@@ -2,13 +2,13 @@ package fuzs.sealife.common.world.level.block.entity;
 
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
 import fuzs.puzzleslib.common.api.container.v1.ContainerSerializationHelper;
-import fuzs.puzzleslib.common.api.container.v1.ListBackedContainer;
-import fuzs.sealife.common.init.ModBlocks;
-import fuzs.sealife.common.init.ModRegistry;
+import fuzs.sealife.common.init.ModBlockEntityTypes;
+import fuzs.sealife.common.init.ModParticleTypes;
+import fuzs.sealife.common.init.ModTags;
 import fuzs.sealife.common.world.level.block.FishTrapBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -18,14 +18,17 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.Containers;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ListBackedContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -40,7 +43,7 @@ public class FishTrapBlockEntity extends BlockEntity implements ListBackedContai
     private ItemStack displayItem = ItemStack.EMPTY;
 
     public FishTrapBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlocks.FISH_TRAP_BLOCK_ENTITY_TYPE.value(), blockPos, blockState);
+        super(ModBlockEntityTypes.FISH_TRAP_BLOCK_ENTITY_TYPE.value(), blockPos, blockState);
     }
 
     @Override
@@ -51,14 +54,14 @@ public class FishTrapBlockEntity extends BlockEntity implements ListBackedContai
         if (level.getGameTime() % 100L == 0L) {
             Optional<Holder<Item>> optional = level.registryAccess()
                     .lookupOrThrow(Registries.ITEM)
-                    .getRandomElementOf(ModRegistry.FISHING_BAIT_ITEM_TAG, randomSource);
+                    .getRandomElementOf(ModTags.Items.FISHING_BAIT_ITEM_TAG, randomSource);
             this.displayItem = optional.map(ItemStack::new).orElse(ItemStack.EMPTY);
         }
 
         if (randomSource.nextFloat() <= 0.5F) {
             Vec3 vec3 = randomPosInsideCage(blockPos, randomSource);
             if (blockState.getValue(FishTrapBlock.ENABLED) && this.isBaited()) {
-                level.addParticle(ModRegistry.BUBBLE_PARTICLE_TYPE.value(),
+                level.addParticle(ModParticleTypes.BUBBLE_PARTICLE_TYPE.value(),
                         vec3.x(),
                         vec3.y(),
                         vec3.z(),
@@ -81,7 +84,7 @@ public class FishTrapBlockEntity extends BlockEntity implements ListBackedContai
     }
 
     public boolean isBaited() {
-        return this.getItem(0).is(ModRegistry.FISHING_BAIT_ITEM_TAG);
+        return this.getItem(0).is(ModTags.Items.FISHING_BAIT_ITEM_TAG);
     }
 
     public ItemStack getDisplayItem() {
@@ -106,8 +109,13 @@ public class FishTrapBlockEntity extends BlockEntity implements ListBackedContai
     }
 
     @Override
-    public NonNullList<ItemStack> getContainerItems() {
+    public NonNullList<ItemStack> getItems() {
         return this.items;
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return Container.stillValidBlockEntity(this, player);
     }
 
     @Override
@@ -127,14 +135,14 @@ public class FishTrapBlockEntity extends BlockEntity implements ListBackedContai
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveCustomOnly(registries);
     }
 
     @Override
     public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (this.level != null) {
-            Containers.dropContents(this.level, pos, this.getContainerItems());
+            Containers.dropContents(this.level, pos, this.getItems());
         }
     }
 
@@ -142,13 +150,13 @@ public class FishTrapBlockEntity extends BlockEntity implements ListBackedContai
     protected void applyImplicitComponents(DataComponentGetter componentGetter) {
         super.applyImplicitComponents(componentGetter);
         componentGetter.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
-                .copyInto(this.getContainerItems());
+                .copyInto(this.getItems());
     }
 
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
-        components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getContainerItems()));
+        components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItems()));
     }
 
     @Override

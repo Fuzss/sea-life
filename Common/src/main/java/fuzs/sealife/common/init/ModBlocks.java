@@ -2,13 +2,10 @@ package fuzs.sealife.common.init;
 
 import fuzs.sealife.common.world.level.block.FishTrapBlock;
 import fuzs.sealife.common.world.level.block.HatcheryBlock;
-import fuzs.sealife.common.world.level.block.entity.FishTrapBlockEntity;
-import fuzs.sealife.common.world.level.block.entity.HatcheryBlockEntity;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -21,7 +18,7 @@ public class ModBlocks {
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(0.6F)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .pushReaction(PushReaction.POPPED)
                     .noOcclusion()
                     .randomTicks()
@@ -35,17 +32,9 @@ public class ModBlocks {
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(0.6F)
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .noOcclusion()
                     .randomTicks());
-    public static final Holder.Reference<BlockEntityType<FishTrapBlockEntity>> FISH_TRAP_BLOCK_ENTITY_TYPE = ModRegistry.REGISTRIES.registerBlockEntityType(
-            "fish_trap",
-            FishTrapBlockEntity::new,
-            FISH_TRAP);
-    public static final Holder.Reference<BlockEntityType<HatcheryBlockEntity>> HATCHERY_BLOCK_ENTITY_TYPE = ModRegistry.REGISTRIES.registerBlockEntityType(
-            "hatchery",
-            HatcheryBlockEntity::new,
-            HATCHERY);
 
     public static void bootstrap() {
         // NO-OP

@@ -7,15 +7,15 @@ import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import net.minecraft.world.entity.decoration.painting.PaintingVariants;
 
 public class ModPaintingVariants {
-    public static final ResourceKey<PaintingVariant> ALBATROSS = ModRegistry.REGISTRIES.makeResourceKey(Registries.PAINTING_VARIANT,
+    public static final ResourceKey<PaintingVariant> ALBATROSS = ModRegistry.REGISTRIES.key(Registries.PAINTING_VARIANT,
             "albatross");
-    public static final ResourceKey<PaintingVariant> BOATS = ModRegistry.REGISTRIES.makeResourceKey(Registries.PAINTING_VARIANT,
+    public static final ResourceKey<PaintingVariant> BOATS = ModRegistry.REGISTRIES.key(Registries.PAINTING_VARIANT,
             "boats");
-    public static final ResourceKey<PaintingVariant> LIGHTHOUSE = ModRegistry.REGISTRIES.makeResourceKey(Registries.PAINTING_VARIANT,
+    public static final ResourceKey<PaintingVariant> LIGHTHOUSE = ModRegistry.REGISTRIES.key(Registries.PAINTING_VARIANT,
             "lighthouse");
-    public static final ResourceKey<PaintingVariant> SUNSET = ModRegistry.REGISTRIES.makeResourceKey(Registries.PAINTING_VARIANT,
+    public static final ResourceKey<PaintingVariant> SUNSET = ModRegistry.REGISTRIES.key(Registries.PAINTING_VARIANT,
             "sunset");
-    public static final ResourceKey<PaintingVariant> WINDOW = ModRegistry.REGISTRIES.makeResourceKey(Registries.PAINTING_VARIANT,
+    public static final ResourceKey<PaintingVariant> WINDOW = ModRegistry.REGISTRIES.key(Registries.PAINTING_VARIANT,
             "window");
 
     public static void bootstrap(BootstrapContext<PaintingVariant> context) {

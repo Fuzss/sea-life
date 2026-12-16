@@ -23,9 +23,9 @@ import java.util.function.BiConsumer;
 
 public class ModLootTables {
     static final Map<Identifier, BiConsumer<LootPool.Builder, HolderGetter.Provider>> LOOT_TABLE_INJECTIONS;
-    public static final ResourceKey<LootTable> TREASURE_ITEM = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
+    public static final ResourceKey<LootTable> TREASURE_ITEM = ModRegistry.REGISTRIES.key(Registries.LOOT_TABLE,
             "gameplay/treasure_item");
-    public static final ResourceKey<LootTable> FISH_TRAP = ModRegistry.REGISTRIES.makeResourceKey(Registries.LOOT_TABLE,
+    public static final ResourceKey<LootTable> FISH_TRAP = ModRegistry.REGISTRIES.key(Registries.LOOT_TABLE,
             "gameplay/fish_trap");
 
     static {
@@ -34,10 +34,6 @@ public class ModLootTables {
         builder.put(BuiltInLootTables.FISHING_JUNK.identifier(), ModLootTables::addFishingJunk);
         builder.put(BuiltInLootTables.FISHING_TREASURE.identifier(), ModLootTables::addFishingTreasure);
         LOOT_TABLE_INJECTIONS = builder.build();
-    }
-
-    public static void bootstrap() {
-        // NO-OP
     }
 
     public static void onLootTableLoad(Identifier identifier, LootTable.Builder lootTable, HolderGetter.Provider getterProvider) {
@@ -191,17 +187,17 @@ public class ModLootTables {
 
     private static LootItemCondition.Builder inColdBiome(HolderGetter.Provider getterProvider) {
         return LocationCheck.checkLocation(LocationPredicate.Builder.location()
-                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModRegistry.IS_COLD_BIOME_TAG)));
+                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_COLD_BIOME_TAG)));
     }
 
     private static LootItemCondition.Builder inHotBiome(HolderGetter.Provider getterProvider) {
         return LocationCheck.checkLocation(LocationPredicate.Builder.location()
-                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModRegistry.IS_HOT_BIOME_TAG)));
+                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_HOT_BIOME_TAG)));
     }
 
     private static LootItemCondition.Builder inSnowyBiome(HolderGetter.Provider getterProvider) {
         return LocationCheck.checkLocation(LocationPredicate.Builder.location()
-                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModRegistry.IS_SNOWY_BIOME_TAG)));
+                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_SNOWY_BIOME_TAG)));
     }
 
     private static LootItemCondition.Builder inRiverBiome(HolderGetter.Provider getterProvider) {
@@ -211,7 +207,7 @@ public class ModLootTables {
 
     private static LootItemCondition.Builder inSwampyBiome(HolderGetter.Provider getterProvider) {
         return LocationCheck.checkLocation(LocationPredicate.Builder.location()
-                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModRegistry.IS_WET_BIOME_TAG)));
+                .setBiomes(getterProvider.lookupOrThrow(Registries.BIOME).getOrThrow(ModTags.Biomes.IS_WET_BIOME_TAG)));
     }
 
     private static LootItemCondition.Builder inJungleBiome(HolderGetter.Provider getterProvider) {

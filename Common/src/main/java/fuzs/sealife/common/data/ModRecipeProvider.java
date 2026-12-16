@@ -2,7 +2,7 @@ package fuzs.sealife.common.data;
 
 import fuzs.puzzleslib.common.api.data.v3.recipes.AbstractRecipeProvider;
 import fuzs.sealife.common.init.ModItems;
-import fuzs.sealife.common.init.ModRegistry;
+import fuzs.sealife.common.init.ModTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
@@ -22,30 +22,30 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
     public void buildRecipes() {
         //Food
         ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.FOOD, ModItems.FISH_FINGERS.value())
-                .requires(ModRegistry.RAW_FISH_FOODS_ITEM_TAG)
+                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
                 .requires(Items.BREAD)
-                .requires(ModRegistry.RAW_FISH_FOODS_ITEM_TAG)
+                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
                 .requires(Items.BREAD)
                 .requires(Items.BOWL)
-                .unlockedBy(getHasName(ModRegistry.RAW_FISH_FOODS_ITEM_TAG),
-                        this.has(ModRegistry.RAW_FISH_FOODS_ITEM_TAG))
+                .unlockedBy(getHasName(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG),
+                        this.has(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG))
                 .save(this.output);
         ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.FOOD, ModItems.SASHIMI.value())
-                .requires(ModRegistry.RAW_FISH_FOODS_ITEM_TAG)
-                .requires(ModRegistry.RAW_FISH_FOODS_ITEM_TAG)
-                .requires(ModRegistry.RAW_FISH_FOODS_ITEM_TAG)
+                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
+                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
+                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
                 .requires(Items.BOWL)
-                .unlockedBy(getHasName(ModRegistry.RAW_FISH_FOODS_ITEM_TAG),
-                        this.has(ModRegistry.RAW_FISH_FOODS_ITEM_TAG))
+                .unlockedBy(getHasName(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG),
+                        this.has(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG))
                 .save(this.output);
         ShapelessRecipeBuilder.shapeless(this.items, RecipeCategory.FOOD, ModItems.FISH_STEW.value())
-                .requires(ModRegistry.RAW_FISH_FOODS_ITEM_TAG)
+                .requires(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG)
                 .requires(Items.CARROT)
                 .requires(Items.BAKED_POTATO)
                 .requires(Items.BEETROOT)
                 .requires(Items.BOWL)
-                .unlockedBy(getHasName(ModRegistry.RAW_FISH_FOODS_ITEM_TAG),
-                        this.has(ModRegistry.RAW_FISH_FOODS_ITEM_TAG))
+                .unlockedBy(getHasName(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG),
+                        this.has(ModTags.Items.RAW_FISH_FOODS_ITEM_TAG))
                 .save(this.output);
         //Machines
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.DECORATIONS, ModItems.FISH_TRAP.value())

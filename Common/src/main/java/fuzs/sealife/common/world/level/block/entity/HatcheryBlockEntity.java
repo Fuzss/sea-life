@@ -2,10 +2,10 @@ package fuzs.sealife.common.world.level.block.entity;
 
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
 import fuzs.sealife.common.SeaLife;
-import fuzs.sealife.common.init.ModBlocks;
+import fuzs.sealife.common.init.ModBlockEntityTypes;
 import fuzs.sealife.common.world.level.block.HatcheryBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -33,7 +33,7 @@ public class HatcheryBlockEntity extends BlockEntity implements TickingBlockEnti
     private int count;
 
     public HatcheryBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModBlocks.HATCHERY_BLOCK_ENTITY_TYPE.value(), blockPos, blockState);
+        super(ModBlockEntityTypes.HATCHERY_BLOCK_ENTITY_TYPE.value(), blockPos, blockState);
     }
 
     @Override
@@ -126,7 +126,7 @@ public class HatcheryBlockEntity extends BlockEntity implements TickingBlockEnti
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveCustomOnly(registries);
     }
 
