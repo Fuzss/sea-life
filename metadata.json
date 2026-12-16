@@ -1,10 +1,10 @@
 {
-    "minecraft": "26.3",
+    "minecraft": "26.4",
     "mod": {
         "id": "sealife",
         "group": "fuzs.sealife",
         "name": "Sea Life",
-        "version": "26.3.0",
+        "version": "26.4.0",
         "authors": [
             "Joshiejack",
             "Fuzs"
